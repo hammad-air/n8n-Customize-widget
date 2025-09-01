@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<!-- Widget Configuration -->
+<script>
+    window.ChatWidgetConfig = {
+        webhook: {
+            url: 'https://n8n-n8n.msb1uj.easypanel.host/webhook/a889d2ae-2159-/chat',
+            route: 'general'
+        },
+        branding: {
+            logo: 'https://www.internee.pk/logo.png',
+            width: 100,
+            height: 132,
+            name: 'internee.pk', // Your company name
+            welcomeText: 'Hi 👋, how can we help?', //Welcome message
+            responseTimeText: 'We typically respond right away', //Response time message
+            poweredBy: {
+                text: 'Powered by Hammad Sheikh', // Empty text to hide "Powered by n8n"
+                link: 'https://hammad.internee.pk/'
+            }
+        },
+        style: {
+            primaryColor: '#854fff', //Primary color
+            secondaryColor: '#6b3fd4', //Secondary color
+            position: 'right', //Position of the widget (left or right)
+            backgroundColor: '#ffffff', //Background color of the chat widget
+            fontColor: '#333333' //Text color for messages and interface
+        }
+    };
+</script>
+<script src="https://cdn.jsdelivr.net/gh/WayneSimpson/n8n-chatbot-template@ba944c3/chat-widget.js"></script>
+<!-- Widget Script -->
+
+</body>
+</html>
