@@ -3,10 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Internee.pk - Professional Chat Support</title>
+    <style>
+        /* Professional styling for the page */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .welcome-content {
+            text-align: center;
+            color: white;
+            max-width: 600px;
+        }
+        
+        .welcome-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .welcome-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+    </style>
 </head>
 <body>
     
+    <div class="welcome-content">
+        <h1>Welcome to Internee.pk</h1>
+        <p>Professional internship opportunities and career guidance. Our AI assistant is here to help you with any questions about internships, career development, or our services.</p>
+    </div>
+
 <!-- Widget Configuration -->
 <script>
     window.ChatWidgetConfig = {
@@ -16,27 +52,308 @@
         },
         branding: {
             logo: 'https://www.internee.pk/logo.png',
-            width: 100,
-            height: 132,
-            name: 'internee.pk', // Your company name
-            welcomeText: 'Hi 👋, how can we help?', //Welcome message
-            responseTimeText: 'We typically respond right away', //Response time message
-            poweredBy: {
-                text: 'Powered by Hammad Sheikh', // Empty text to hide "Powered by n8n"
-                link: 'https://hammad.internee.pk/'
-            }
+            width: 40,
+            height: 40,
+            name: 'Internee.pk', // Professional company name
+            welcomeText: 'Hello! 👋 I\'m your AI assistant. How can I help you today?', // Professional welcome message
+            responseTimeText: 'Typing...' // Professional response indicator
         },
         style: {
-            primaryColor: '#854fff', //Primary color
-            secondaryColor: '#6b3fd4', //Secondary color
-            position: 'right', //Position of the widget (left or right)
-            backgroundColor: '#ffffff', //Background color of the chat widget
-            fontColor: '#333333' //Text color for messages and interface
+            primaryColor: '#2563eb', // Professional blue
+            secondaryColor: '#1d4ed8', // Darker blue for depth
+            position: 'right', // Position of the widget
+            backgroundColor: '#ffffff', // Clean white background
+            fontColor: '#1f2937', // Professional dark gray text
+            borderRadius: '16px', // Rounded corners
+            shadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)' // Professional shadow
+        },
+        voice: {
+            enabled: true, // Enable voice features
+            speechToText: true, // Enable speech-to-text
+            textToSpeech: true, // Enable text-to-speech
+            language: 'en-US', // Language for voice features
+            voiceRate: 1.0, // Speech rate (0.5 to 2.0)
+            voicePitch: 1.0 // Voice pitch (0.5 to 2.0)
+        },
+        professional: {
+            showPoweredBy: false, // Hide powered by text
+            autoScroll: true, // Auto-scroll to new messages
+            typingIndicator: true, // Show typing indicator
+            messageSound: true, // Play sound for new messages
+            maxWidth: '420px', // Maximum width of chat window
+            maxHeight: '600px' // Maximum height of chat window
         }
     };
 </script>
+
+<!-- Enhanced Chat Widget Script with Voice Features -->
+<script>
+(function() {
+    // Wait for the main widget to load
+    const checkWidget = setInterval(() => {
+        if (window.N8NChatWidgetInitialized) {
+            clearInterval(checkWidget);
+            enhanceWidgetWithVoice();
+        }
+    }, 100);
+
+    function enhanceWidgetWithVoice() {
+        const widget = document.querySelector('.n8n-chat-widget');
+        if (!widget) return;
+
+        // Add voice control buttons
+        addVoiceControls(widget);
+        
+        // Enhance styling
+        enhanceStyling(widget);
+        
+        // Add message sounds
+        if (window.ChatWidgetConfig.professional.messageSound) {
+            addMessageSounds();
+        }
+    }
+
+    function addVoiceControls(widget) {
+        const chatInput = widget.querySelector('.chat-input');
+        if (!chatInput) return;
+
+        // Create voice controls container
+        const voiceControls = document.createElement('div');
+        voiceControls.className = 'voice-controls';
+        voiceControls.style.cssText = `
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            justify-content: center;
+        `;
+
+        // Speech-to-Text button
+        const sttButton = document.createElement('button');
+        sttButton.innerHTML = '🎤';
+        sttButton.title = 'Voice Input';
+        sttButton.className = 'voice-btn stt-btn';
+        sttButton.style.cssText = `
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        `;
+
+        // Text-to-Speech button
+        const ttsButton = document.createElement('button');
+        ttsButton.innerHTML = '🔊';
+        ttsButton.title = 'Read Messages';
+        ttsButton.className = 'voice-btn tts-btn';
+        ttsButton.style.cssText = sttButton.style.cssText;
+
+        // Add hover effects
+        [sttButton, ttsButton].forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.style.transform = 'scale(1.1)';
+                btn.style.boxShadow = '0 4px 12px rgba(37, 99, 235, 0.3)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'scale(1)';
+                btn.style.boxShadow = 'none';
+            });
+        });
+
+        // Speech-to-Text functionality
+        let isListening = false;
+        let recognition = null;
+
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = window.ChatWidgetConfig.voice.language;
+
+            recognition.onstart = () => {
+                isListening = true;
+                sttButton.innerHTML = '🔴';
+                sttButton.style.background = 'linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                const textarea = widget.querySelector('textarea');
+                if (textarea) {
+                    textarea.value = transcript;
+                }
+            };
+
+            recognition.onend = () => {
+                isListening = false;
+                sttButton.innerHTML = '🎤';
+                sttButton.style.background = 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)';
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+                isListening = false;
+                sttButton.innerHTML = '🎤';
+                sttButton.style.background = 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)';
+            };
+        }
+
+        sttButton.addEventListener('click', () => {
+            if (!recognition) {
+                alert('Speech recognition is not supported in this browser.');
+                return;
+            }
+            
+            if (isListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        });
+
+        // Text-to-Speech functionality
+        let speechSynthesis = window.speechSynthesis;
+        let isSpeaking = false;
+
+        ttsButton.addEventListener('click', () => {
+            const messages = widget.querySelectorAll('.chat-message.bot');
+            if (messages.length === 0) return;
+
+            const lastBotMessage = messages[messages.length - 1];
+            const text = lastBotMessage.textContent;
+
+            if (isSpeaking) {
+                speechSynthesis.cancel();
+                isSpeaking = false;
+                ttsButton.innerHTML = '🔊';
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = window.ChatWidgetConfig.voice.voiceRate;
+            utterance.pitch = window.ChatWidgetConfig.voice.voicePitch;
+            utterance.lang = window.ChatWidgetConfig.voice.language;
+
+            utterance.onstart = () => {
+                isSpeaking = true;
+                ttsButton.innerHTML = '⏸️';
+            };
+
+            utterance.onend = () => {
+                isSpeaking = false;
+                ttsButton.innerHTML = '🔊';
+            };
+
+            speechSynthesis.speak(utterance);
+        });
+
+        voiceControls.appendChild(sttButton);
+        voiceControls.appendChild(ttsButton);
+        chatInput.appendChild(voiceControls);
+    }
+
+    function enhanceStyling(widget) {
+        // Add professional styling
+        const style = document.createElement('style');
+        style.textContent = `
+            .n8n-chat-widget .chat-container {
+                border-radius: ${window.ChatWidgetConfig.style.borderRadius || '16px'} !important;
+                box-shadow: ${window.ChatWidgetConfig.style.shadow || '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)'} !important;
+                max-width: ${window.ChatWidgetConfig.professional.maxWidth || '420px'} !important;
+                max-height: ${window.ChatWidgetConfig.professional.maxHeight || '600px'} !important;
+            }
+            
+            .n8n-chat-widget .chat-toggle {
+                border-radius: 50% !important;
+                box-shadow: ${window.ChatWidgetConfig.style.shadow || '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)'} !important;
+            }
+            
+            .n8n-chat-widget .chat-message {
+                border-radius: 12px !important;
+                font-size: 14px !important;
+                line-height: 1.5 !important;
+            }
+            
+            .n8n-chat-widget .chat-input textarea {
+                border-radius: 12px !important;
+                border: 2px solid #e5e7eb !important;
+                transition: border-color 0.3s ease !important;
+            }
+            
+            .n8n-chat-widget .chat-input textarea:focus {
+                outline: none !important;
+                border-color: #2563eb !important;
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1) !important;
+            }
+            
+            .n8n-chat-widget .chat-input button[type="submit"] {
+                border-radius: 12px !important;
+                font-weight: 600 !important;
+                transition: all 0.3s ease !important;
+            }
+            
+            .n8n-chat-widget .chat-input button[type="submit"]:hover {
+                transform: translateY(-2px) !important;
+                box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3) !important;
+            }
+            
+            .n8n-chat-widget .brand-header {
+                background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+                color: white !important;
+                border-radius: 16px 16px 0 0 !important;
+            }
+            
+            .n8n-chat-widget .brand-header span {
+                color: white !important;
+                font-weight: 600 !important;
+            }
+            
+            .n8n-chat-widget .close-button {
+                color: white !important;
+                opacity: 0.8 !important;
+            }
+            
+            .n8n-chat-widget .close-button:hover {
+                opacity: 1 !important;
+                transform: scale(1.1) !important;
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function addMessageSounds() {
+        // Create audio element for message sound
+        const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT');
+        
+        // Observe for new messages and play sound
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.type === 'childList') {
+                    mutation.addedNodes.forEach((node) => {
+                        if (node.classList && node.classList.contains('chat-message')) {
+                            audio.play().catch(() => {}); // Ignore errors if audio fails
+                        }
+                    });
+                }
+            });
+        });
+
+        const messagesContainer = document.querySelector('.n8n-chat-widget .chat-messages');
+        if (messagesContainer) {
+            observer.observe(messagesContainer, { childList: true });
+        }
+    }
+})();
+</script>
+
 <script src="https://cdn.jsdelivr.net/gh/WayneSimpson/n8n-chatbot-template@ba944c3/chat-widget.js"></script>
-<!-- Widget Script -->
+<!-- Enhanced Professional Chat Widget -->
 
 </body>
 </html>

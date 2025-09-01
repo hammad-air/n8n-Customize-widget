@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internee.pk - Professional Chat Support</title>
+    <style>
+        /* Professional styling for the page */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .welcome-content {
+            text-align: center;
+            color: white;
+            max-width: 600px;
+        }
+        
+        .welcome-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .welcome-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="welcome-content">
+        <h1>Welcome to Internee.pk</h1>
+        <p>Professional internship opportunities and career guidance. Our AI assistant is here to help you with any questions about internships, career development, or our services.</p>
+    </div>
+
+<!-- Widget Configuration -->
+<script>
+    window.ChatWidgetConfig = {
+        webhook: {
+            url: 'https://n8n-n8n.msb1uj.easypanel.host/webhook/a889d2ae-2159-402f-b326-5f61e90f602e/chat',
+            route: 'general'
+        },
+        branding: {
+            logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMk1PBXV4TDrjL4K6Tj2NXFDJXV3O3iux-dgq1C8MLg929gxpey3oidt0DCygOeByc0Hg&usqp=CAU',
+            width: 40,
+            height: 40,
+            name: 'Internee.pk', // Professional company name
+            welcomeText: 'Hello! 👋 I\'m your AI assistant. How can I help you today?', // Professional welcome message
+            responseTimeText: 'Typing...', // Professional response indicator
+            width: 100,
+            height: 132,
+            poweredBy: {
+                text: 'Powered by Hammad Sheikh', // Empty text to hide "Powered by n8n"
+                link: 'https://hammad.internee.pk/'
+            }
+ //Response time message
+
+        },
+        style: {
+            primaryColor: '#2E5BFF', // HubSpot-style blue
+            secondaryColor: '#1E3A8A', // Darker blue
+            position: 'right', // Position of the widget
+            backgroundColor: '#ffffff', // Clean white background
+            fontColor: '#374151', // Professional dark gray text
+            borderRadius: '12px', // Modern rounded corners
+            shadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)' // Professional shadow
+        },
+        voice: {
+            enabled: true, // Enable voice features
+            speechToText: true, // Enable speech-to-text
+            textToSpeech: true, // Enable text-to-speech
+            language: 'en-US', // Language for voice features
+            voiceRate: 1.0, // Speech rate (0.5 to 2.0)
+            voicePitch: 1.0 // Voice pitch (0.5 to 2.0)
+        },
+        welcome: {
+            enabled: true, // Enable welcome message
+            message: 'Hi! 👋 How can I help you today?', // Initial bot message
+            autoSend: true // Automatically send welcome message
+        }
+    };
+</script>
+
+<!-- Enhanced Chat Widget Script with Voice Features -->
+<script>
+(function() {
+    // Wait for the main widget to load
+    const checkWidget = setInterval(() => {
+        if (window.N8NChatWidgetInitialized) {
+            clearInterval(checkWidget);
+            enhanceWidgetWithVoice();
+        }
+    }, 100);
+
+    function enhanceWidgetWithVoice() {
+        const widget = document.querySelector('.n8n-chat-widget');
+        if (!widget) return;
+
+        // Add voice control buttons
+        addVoiceControls(widget);
+        
+        // Enhance styling
+        enhanceStyling(widget);
+        
+        // Add welcome message functionality
+        addWelcomeMessage(widget);
+        
+        // Add message sounds
+        if (window.ChatWidgetConfig.professional && window.ChatWidgetConfig.professional.messageSound) {
+            addMessageSounds();
+        }
+    }
+
+    function addVoiceControls(widget) {
+        const chatInput = widget.querySelector('.chat-input');
+        if (!chatInput) return;
+
+        // Find the existing send button and textarea
+        const sendButton = chatInput.querySelector('button[type="submit"]');
+        const textarea = chatInput.querySelector('textarea');
+        
+        if (!sendButton || !textarea) return;
+
+        // Create microphone button (speech-to-text)
+        const micButton = document.createElement('button');
+        micButton.innerHTML = '🎤';
+        micButton.title = 'Voice Input';
+        micButton.className = 'voice-btn mic-btn';
+        micButton.style.cssText = `
+            background: linear-gradient(135deg, #2E5BFF 0%, #1E3A8A 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(46, 91, 255, 0.2);
+            flex-shrink: 0;
+        `;
+
+        // Create speaker button (text-to-speech)
+        const speakerButton = document.createElement('button');
+        speakerButton.innerHTML = '🔊';
+        speakerButton.title = 'Read Messages';
+        speakerButton.className = 'voice-btn speaker-btn';
+        speakerButton.style.cssText = micButton.style.cssText;
+
+        // Add hover effects
+        [micButton, speakerButton].forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.style.transform = 'scale(1.05)';
+                btn.style.boxShadow = '0 4px 12px rgba(46, 91, 255, 0.3)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'scale(1)';
+                btn.style.boxShadow = '0 2px 8px rgba(46, 91, 255, 0.2)';
+            });
+        });
+
+        // Speech-to-Text functionality
+        let isListening = false;
+        let recognition = null;
+
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = window.ChatWidgetConfig.voice.language;
+
+            recognition.onstart = () => {
+                isListening = true;
+                micButton.innerHTML = '🔴';
+                micButton.style.background = 'linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)';
+                micButton.style.boxShadow = '0 4px 12px rgba(220, 38, 38, 0.3)';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                if (textarea) {
+                    textarea.value = transcript;
+                }
+            };
+
+            recognition.onend = () => {
+                isListening = false;
+                micButton.innerHTML = '🎤';
+                micButton.style.background = 'linear-gradient(135deg, #2E5BFF 0%, #1E3A8A 100%)';
+                micButton.style.boxShadow = '0 2px 8px rgba(46, 91, 255, 0.2)';
+            };
+
+            recognition.onerror = (event) => {
+                console.error('Speech recognition error:', event.error);
+                isListening = false;
+                micButton.innerHTML = '🎤';
+                micButton.style.background = 'linear-gradient(135deg, #2E5BFF 0%, #1E3A8A 100%)';
+                micButton.style.boxShadow = '0 2px 8px rgba(46, 91, 255, 0.2)';
+            };
+        }
+
+        micButton.addEventListener('click', () => {
+            if (!recognition) {
+                alert('Speech recognition is not supported in this browser.');
+                return;
+            }
+            
+            if (isListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        });
+
+        // Text-to-Speech functionality
+        let speechSynthesis = window.speechSynthesis;
+        let isSpeaking = false;
+
+        speakerButton.addEventListener('click', () => {
+            const messages = widget.querySelectorAll('.chat-message.bot');
+            if (messages.length === 0) return;
+
+            const lastBotMessage = messages[messages.length - 1];
+            const text = lastBotMessage.textContent;
+
+            if (isSpeaking) {
+                speechSynthesis.cancel();
+                isSpeaking = false;
+                speakerButton.innerHTML = '🔊';
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = window.ChatWidgetConfig.voice.voiceRate;
+            utterance.pitch = window.ChatWidgetConfig.voice.voicePitch;
+            utterance.lang = window.ChatWidgetConfig.voice.language;
+
+            utterance.onstart = () => {
+                isSpeaking = true;
+                speakerButton.innerHTML = '⏸️';
+            };
+
+            utterance.onend = () => {
+                isSpeaking = false;
+                speakerButton.innerHTML = '🔊';
+            };
+
+            speechSynthesis.speak(utterance);
+        });
+
+        // Insert buttons into the input area in the correct order
+        chatInput.insertBefore(micButton, sendButton);
+        chatInput.insertBefore(speakerButton, micButton);
+    }
+
+
+    function enhanceStyling(widget) {
+        // Add professional HubSpot/Kommunicate-style styling
+        const style = document.createElement('style');
+        style.textContent = `
+            /* Professional Chat Widget Styling - HubSpot/Kommunicate Style */
+            
+            /* Main Container */
+            .n8n-chat-widget .chat-container {
+                border-radius: 12px !important;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+                max-width: 380px !important;
+                max-height: 600px !important;
+                border: 1px solid #e5e7eb !important;
+                overflow: hidden !important;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+            }
+            
+            /* Toggle Button */
+            .n8n-chat-widget .chat-toggle {
+                border-radius: 50% !important;
+                box-shadow: 0 8px 25px rgba(46, 91, 255, 0.3) !important;
+                background: linear-gradient(135deg, #2E5BFF 0%, #1E3A8A 100%) !important;
+                border: none !important;
+                width: 56px !important;
+                height: 56px !important;
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            }
+            
+            .n8n-chat-widget .chat-toggle:hover {
+                transform: scale(1.05) !important;
+                box-shadow: 0 12px 35px rgba(46, 91, 255, 0.4) !important;
+            }
+            
+            /* Header */
+            .n8n-chat-widget .brand-header {
+                background: linear-gradient(135deg, #2E5BFF 0%, #1E3A8A 100%) !important;
+                color: white !important;
+                border-radius: 12px 12px 0 0 !important;
+                padding: 16px 20px !important;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+                position: relative !important;
+            }
+            
+            .n8n-chat-widget .brand-header img {
+                width: 32px !important;
+                height: 32px !important;
+                border-radius: 6px !important;
+                object-fit: cover !important;
+            }
+            
+            .n8n-chat-widget .brand-header span {
+                color: white !important;
+                font-weight: 600 !important;
+                font-size: 16px !important;
+                margin-left: 12px !important;
+            }
+            
+            .n8n-chat-widget .close-button {
+                color: white !important;
+                opacity: 0.8 !important;
+                background: rgba(255, 255, 255, 0.1) !important;
+                border: none !important;
+                border-radius: 50% !important;
+                width: 28px !important;
+                height: 28px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                transition: all 0.2s ease !important;
+            }
+            
+            .n8n-chat-widget .close-button:hover {
+                opacity: 1 !important;
+                background: rgba(255, 255, 255, 0.2) !important;
+                transform: scale(1.1) !important;
+            }
+            
+            /* Messages */
+            .n8n-chat-widget .chat-messages {
+                background: #f8fafc !important;
+                padding: 20px !important;
+                max-height: 400px !important;
+                overflow-y: auto !important;
+            }
+            
+            .n8n-chat-widget .chat-message {
+                border-radius: 18px !important;
+                font-size: 14px !important;
+                line-height: 1.5 !important;
+                margin: 8px 0 !important;
+                max-width: 85% !important;
+                word-wrap: break-word !important;
+                position: relative !important;
+                animation: messageSlideIn 0.3s ease-out !important;
+            }
+            
+            @keyframes messageSlideIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            .n8n-chat-widget .chat-message.user {
+                background: linear-gradient(135deg, #2E5BFF 0%, #1E3A8A 100%) !important;
+                color: white !important;
+                align-self: flex-end !important;
+                margin-left: auto !important;
+                box-shadow: 0 2px 8px rgba(46, 91, 255, 0.2) !important;
+                border: none !important;
+            }
+            
+            .n8n-chat-widget .chat-message.bot {
+                background: white !important;
+                border: 1px solid #e5e7eb !important;
+                color: #374151 !important;
+                align-self: flex-start !important;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+            }
+            
+            /* Input Area */
+            .n8n-chat-widget .chat-input {
+                background: white !important;
+                padding: 16px 20px !important;
+                border-top: 1px solid #e5e7eb !important;
+                display: flex !important;
+                gap: 8px !important;
+                align-items: flex-end !important;
+            }
+            
+            .n8n-chat-widget .chat-input textarea {
+                border-radius: 20px !important;
+                border: 1px solid #d1d5db !important;
+                background: #f9fafb !important;
+                padding: 12px 16px !important;
+                font-size: 14px !important;
+                line-height: 1.4 !important;
+                resize: none !important;
+                transition: all 0.2s ease !important;
+                font-family: inherit !important;
+                min-height: 44px !important;
+                max-height: 120px !important;
+                flex: 1 !important;
+            }
+            
+            .n8n-chat-widget .chat-input textarea:focus {
+                outline: none !important;
+                border-color: #2E5BFF !important;
+                background: white !important;
+                box-shadow: 0 0 0 3px rgba(46, 91, 255, 0.1) !important;
+            }
+            
+            .n8n-chat-widget .chat-input textarea::placeholder {
+                color: #9ca3af !important;
+            }
+            
+            .n8n-chat-widget .chat-input button[type="submit"] {
+                border-radius: 50% !important;
+                background: linear-gradient(135deg, #2E5BFF 0%, #1E3A8A 100%) !important;
+                color: white !important;
+                border: none !important;
+                width: 44px !important;
+                height: 44px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                cursor: pointer !important;
+                transition: all 0.2s ease !important;
+                font-size: 16px !important;
+                flex-shrink: 0 !important;
+                box-shadow: 0 2px 8px rgba(46, 91, 255, 0.2) !important;
+            }
+            
+            .n8n-chat-widget .chat-input button[type="submit"]:hover {
+                transform: scale(1.05) !important;
+                box-shadow: 0 4px 12px rgba(46, 91, 255, 0.3) !important;
+            }
+            
+            .n8n-chat-widget .chat-input button[type="submit"]:active {
+                transform: scale(0.95) !important;
+            }
+            
+            /* Voice Buttons */
+            .n8n-chat-widget .voice-btn {
+                background: linear-gradient(135deg, #2E5BFF 0%, #1E3A8A 100%) !important;
+                color: white !important;
+                border: none !important;
+                border-radius: 50% !important;
+                width: 44px !important;
+                height: 44px !important;
+                cursor: pointer !important;
+                font-size: 16px !important;
+                transition: all 0.2s ease !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                box-shadow: 0 2px 8px rgba(46, 91, 255, 0.2) !important;
+                flex-shrink: 0 !important;
+            }
+            
+            .n8n-chat-widget .voice-btn:hover {
+                transform: scale(1.05) !important;
+                box-shadow: 0 4px 12px rgba(46, 91, 255, 0.3) !important;
+            }
+            
+            .n8n-chat-widget .voice-btn:active {
+                transform: scale(0.95) !important;
+            }
+            
+            /* Welcome Screen */
+            .n8n-chat-widget .new-conversation {
+                background: #f8fafc !important;
+                padding: 40px 20px !important;
+                text-align: center !important;
+            }
+            
+            .n8n-chat-widget .welcome-text {
+                font-size: 20px !important;
+                font-weight: 600 !important;
+                color: #374151 !important;
+                margin-bottom: 24px !important;
+                line-height: 1.4 !important;
+            }
+            
+            .n8n-chat-widget .new-chat-btn {
+                background: linear-gradient(135deg, #2E5BFF 0%, #1E3A8A 100%) !important;
+                color: white !important;
+                border: none !important;
+                border-radius: 24px !important;
+                padding: 14px 28px !important;
+                font-size: 15px !important;
+                font-weight: 600 !important;
+                cursor: pointer !important;
+                transition: all 0.2s ease !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                gap: 8px !important;
+                box-shadow: 0 4px 12px rgba(46, 91, 255, 0.3) !important;
+            }
+            
+            .n8n-chat-widget .new-chat-btn:hover {
+                transform: translateY(-2px) !important;
+                box-shadow: 0 8px 20px rgba(46, 91, 255, 0.4) !important;
+            }
+            
+            .n8n-chat-widget .response-text {
+                font-size: 13px !important;
+                color: #6b7280 !important;
+                margin-top: 16px !important;
+            }
+            
+            /* Scrollbar Styling */
+            .n8n-chat-widget .chat-messages::-webkit-scrollbar {
+                width: 6px !important;
+            }
+            
+            .n8n-chat-widget .chat-messages::-webkit-scrollbar-track {
+                background: transparent !important;
+            }
+            
+            .n8n-chat-widget .chat-messages::-webkit-scrollbar-thumb {
+                background: #d1d5db !important;
+                border-radius: 3px !important;
+            }
+            
+            .n8n-chat-widget .chat-messages::-webkit-scrollbar-thumb:hover {
+                background: #9ca3af !important;
+            }
+            
+            /* Typing Indicator */
+            .n8n-chat-widget .typing-indicator {
+                display: flex !important;
+                align-items: center !important;
+                gap: 4px !important;
+                padding: 12px 16px !important;
+                background: white !important;
+                border: 1px solid #e5e7eb !important;
+                border-radius: 18px !important;
+                max-width: 60px !important;
+                margin: 8px 0 !important;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+            }
+            
+            .n8n-chat-widget .typing-dot {
+                width: 6px !important;
+                height: 6px !important;
+                background: #9ca3af !important;
+                border-radius: 50% !important;
+                animation: typing 1.4s infinite ease-in-out !important;
+            }
+            
+            .n8n-chat-widget .typing-dot:nth-child(1) { animation-delay: -0.32s !important; }
+            .n8n-chat-widget .typing-dot:nth-child(2) { animation-delay: -0.16s !important; }
+            
+            @keyframes typing {
+                0%, 80%, 100% {
+                    transform: scale(0.8);
+                    opacity: 0.5;
+                }
+                40% {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+
+    function addMessageSounds() {
+        // Create audio element for message sound
+        const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT');
+        
+        // Observe for new messages and play sound
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.type === 'childList') {
+                    mutation.addedNodes.forEach((node) => {
+                        if (node.classList && node.classList.contains('chat-message')) {
+                            audio.play().catch(() => {}); // Ignore errors if audio fails
+                        }
+                    });
+                }
+            });
+        });
+
+        const messagesContainer = document.querySelector('.n8n-chat-widget .chat-messages');
+        if (messagesContainer) {
+            observer.observe(messagesContainer, { childList: true });
+        }
+    }
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/gh/WayneSimpson/n8n-chatbot-template@ba944c3/chat-widget.js"></script>
+<!-- Enhanced Professional Chat Widget -->
+
+</body>
+</html>
